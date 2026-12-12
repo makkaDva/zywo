@@ -4,17 +4,34 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Zywo — Support</title>
-    <meta name="description" content="Support, privacy policy and terms for Zywo, the fitness RPG where real workouts level up your monster." />
+    <meta name="description" content="Support, privacy policy and terms for Zywo, the fitness RPG where real workouts level up your creature." />
+    <meta name="theme-color" content="#8FD8F2" />
+    <link rel="preload" href="assets/fonts/LilitaOne.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <p class="brand">Zywo</p>
-      <h1>Train · Battle · Evolve</h1>
-      <p class="meta">A fitness RPG where your real steps and workouts level up your creature.</p>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="topbar">
+      <a class="logo" href="index.html" aria-label="Zywo home">Zywo</a>
+      <nav aria-label="Pages">
+          <a href="index.html" aria-current="page">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+    <header class="hero hero-home">
+      <h1 class="carved">Train · Battle · Evolve</h1>
+      <p class="lead">A fitness RPG where your real steps and workouts level up your creature.</p>
+      <div class="lineup">
+        <figure><img src="assets/waterEvo3.png" alt="Water creature, final evolution" width="180" height="166" /></figure>
+        <figure><img src="assets/natureEvo3.png" alt="Nature creature, final evolution" width="180" height="166" /></figure>
+        <figure><img src="assets/fireEvo3.png" alt="Fire creature, final evolution" width="180" height="166" /></figure>
+        <figure><img src="assets/sparkEvo3.png" alt="Spark creature, final evolution" width="180" height="166" /></figure>
+        <figure><img src="assets/earthEvo3.png" alt="Ground creature, final evolution" width="180" height="166" /></figure>
+      </div>
     </header>
-
-    <main>
+    <div class="layout layout-single">
+      <main id="content" class="panel doc">
       <p>
         Zywo turns real physical activity into game progression. Steps, runs and rides are
         read from Health Connect and Apple Health. Push-ups, squats and sit-ups are counted by
@@ -31,7 +48,7 @@
         </p>
       </div>
 
-      <h2>Common questions</h2>
+      <h2 id="common-questions">Common questions</h2>
 
       <h3>My steps are not counting</h3>
       <p>
@@ -50,7 +67,7 @@
       <h3>How do I delete my account?</h3>
       <p>
         Profile &rarr; Settings &rarr; Delete account, or email us. This permanently erases your
-        account, monster, activity history and battle records. See the
+        account, creature, activity history and battle records. See the
         <a href="privacy.html#data-deletion">privacy policy</a> for details.
       </p>
 
@@ -60,30 +77,35 @@
         a subscription, and we cannot cancel it for you.
       </p>
 
-      <h2>Legal documents</h2>
+      <h2 id="legal-documents">Legal documents</h2>
       <ul>
         <li><a href="privacy.html">Privacy Policy</a> — what data the app handles, and how to delete it</li>
         <li><a href="terms.html">Terms of Service</a> — the rules of using the app</li>
       </ul>
 
-      <h2>Contact</h2>
+      <h2 id="contact">Contact</h2>
       <p>
         Support and privacy requests:
         <a href="mailto:zywo.app@gmail.com">zywo.app@gmail.com</a>
       </p>
     </main>
-
+    </div>
     <div class="meadow" aria-hidden="true">
-      <img src="assets/waterEvo1.png" alt="" />
-      <img src="assets/natureEvo1.png" alt="" />
-      <img src="assets/fireEvo1.png" alt="" />
-      <img src="assets/sparkEvo1.png" alt="" />
-      <img src="assets/earthEvo1.png" alt="" />
+      <img src="assets/waterEvo1.png" alt="" width="160" height="148" loading="lazy" />
+      <img src="assets/natureEvo1.png" alt="" width="160" height="148" loading="lazy" />
+      <img src="assets/fireEvo1.png" alt="" width="160" height="148" loading="lazy" />
+      <img src="assets/sparkEvo1.png" alt="" width="160" height="148" loading="lazy" />
+      <img src="assets/earthEvo1.png" alt="" width="160" height="148" loading="lazy" />
     </div>
     <div class="ground" aria-hidden="true"></div>
-
     <footer>
-      <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a>
+      <nav aria-label="Legal">
+        <a href="index.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:zywo.app@gmail.com">zywo.app@gmail.com</a>
+      </nav>
+      <p>© 2026 Marko Andrijević · Made in Serbia</p>
     </footer>
   </body>
 </html>

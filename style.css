@@ -1,261 +1,504 @@
-/* Zywo — javne pravne stranice.
+/* Zywo — public support and legal pages, v2.
  *
- * Boje i tipografija prate `src/theme/tokens.ts` i `src/theme/typography.ts`.
- * Kad se tema u aplikaciji promeni, promeni se i ovde — stranica koja izgleda
- * kao tuđa aplikacija je gora nego neuređena stranica.
- *
- * Ista logika kao u aplikaciji na dva mesta: naslov ima fasetirani rub od
- * gustih slojeva senke (bočna strana slova, ne senka iza njega), a pergament
- * kartica ima tvrdu senku bez blura („izrezbaren" izgled).
+ * Mirrors the app's design system (src/ui/theme/tokens.ts, typography.ts): a cel-shaded
+ * diorama — clear sky, green hills — with parchment panels, wood borders and hard shadows
+ * without blur (the "carved" look). Lilita One for headings (OFL, assets/fonts), the
+ * system font for body text, crimson only for the game title, leaf green only for actions.
+ * When a token changes in the app, change it here too.
  */
 
+@font-face {
+  font-family: 'Lilita One';
+  src: url('assets/fonts/LilitaOne.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
-  /* Brend — crimson rampa iz tokens.ts, izvan `flame` rampe namerno. */
-  --crimson:       #DC143C;
-  --crimson-deep:  #A50E2C;
-  --crimson-ink:   #6B0A1D;
-  --gold:          #FFD65C;
+  /* Parchment and wood carry the whole UI. */
+  --parchment-000: #FFFDF6;
+  --parchment-100: #FFF9EA;
+  --parchment-200: #FDEFCF;
+  --parchment-300: #F4E1B8;
+  --parchment-400: #E3C88C;
+  --wood-300: #C98D4A;
+  --wood-400: #B8763A;
+  --wood-500: #A9713A;
+  --wood-600: #8A5227;
+  --wood-700: #6E4020;
 
-  /* Pergament i drvo — nosivi materijal celog UI-ja. */
-  --parchment:     #FFF9EA;
-  --parchment-alt: #FDEFCF;
-  --parchment-hi:  #FFFDF6;
-  --wood:          #B8763A;
-  --wood-dark:     #6E4020;
+  /* Ink: warm brown, never black. */
+  --ink-900: #3B2410;
+  --ink-800: #4A2E17;
+  --ink-700: #5B3E22;
+  --ink-600: #6B4E30;
 
-  /* Mastilo. Toplo braon, nikad crna — crna na pergamentu izgleda kao
-     greška u štampi, a ne kao deo ilustracije. */
-  --ink:           #3B2410;
-  --ink-soft:      #5B3E22;
+  /* Scene. */
+  --sky-400: #8FD8F2;
+  --sky-300: #CDEEFF;
+  --meadow-100: #E7F7C8;
+  --grass-200: #7DC242;
+  --grass-500: #59A72F;
+  --grass-700: #3F8A26;
+  --grass-800: #3B7A22;
 
-  --sky-top:       #8FD8F2;
-  --sky-bottom:    #CDEEFF;
-  --grass:         #7BC950;
-  --grass-dark:    #4E9E2E;
-  --grass-edge:    #3E8524;
+  /* Actions: the only colour that means "go". */
+  --leaf-300: #7BD84A;
+  --leaf-500: #4CA82A;
+  --leaf-700: #2F7A1E;
 
-  /* Futura je geometrijski grotesk — isti rečnik oblika kao low-poly art. */
-  --logo-font: 'Futura', 'Century Gothic', 'Trebuchet MS', 'Avenir Next', sans-serif;
-  --body-font: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* Rewards / highlights. */
+  --gold-300: #FFE9B0;
+  --gold-400: #FFD65C;
+  --gold-500: #F0A81E;
+
+  /* Game title only. */
+  --crimson-light: #FF6B84;
+  --crimson: #DC143C;
+  --crimson-deep: #A50E2C;
+  --crimson-ink: #6B0A1D;
+
+  --display: 'Lilita One', 'Avenir Next', system-ui, sans-serif;
+  --logo: 'Futura', 'Century Gothic', 'Trebuchet MS', 'Avenir Next', sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --radius-xl: 20px;
+  --radius-xxl: 28px;
+  --gutter: 20px;
 }
 
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  padding: 0 20px;
-  font-family: var(--body-font);
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--ink);
-  background: linear-gradient(
-    180deg,
-    var(--sky-top) 0%,
-    var(--sky-bottom) 340px,
-    var(--sky-bottom) 100%
-  );
-  -webkit-text-size-adjust: 100%;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
 }
 
-/* ── Zaglavlje ───────────────────────────────────────────────────────── */
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-900);
+  background:
+    linear-gradient(180deg, var(--sky-400) 0, var(--sky-300) 520px, var(--meadow-100) 100%);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
 
-header {
-  max-width: 760px;
+/* ── Accessibility ──────────────────────────────────────────────────── */
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10;
+  padding: 10px 16px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--leaf-500);
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--leaf-500);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────── */
+
+.topbar {
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 56px 0 40px;
+  padding: 18px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Carved title: dense 1 px offsets build the side of the letter (no blur), same four
+   layers as `colors.logo` — crown, face, body, extrude. */
+.logo {
+  font-family: var(--logo);
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+  color: var(--crimson);
+  text-decoration: none;
+  text-shadow:
+    0 -1px 0 var(--crimson-light),
+    0 1px 0 var(--crimson-deep),
+    0 2px 0 var(--crimson-deep),
+    0 3px 0 var(--crimson-ink),
+    0 4px 0 var(--crimson-ink),
+    0 7px 10px rgba(107, 10, 29, 0.25);
+}
+
+.topbar nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Chips, like `Chip` in the app: parchment pill on a hard wood shadow. */
+.topbar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: var(--display);
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  color: var(--ink-800);
+  text-decoration: none;
+  background: var(--parchment-100);
+  border: 3px solid var(--wood-300);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--wood-600);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.topbar nav a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--wood-600);
+}
+
+.topbar nav a:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--wood-600);
+}
+
+.topbar nav a[aria-current='page'] {
+  color: #fff;
+  background: linear-gradient(180deg, var(--leaf-300) 0%, var(--leaf-500) 100%);
+  border-color: var(--leaf-700);
+  box-shadow: 0 3px 0 var(--leaf-700);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────── */
+
+.hero {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 26px var(--gutter) 34px;
   text-align: center;
 }
 
-.brand {
+/* Carved heading (`colors.carved`): ink face on a wood side. */
+.carved {
   margin: 0;
-  font-family: var(--logo-font);
-  font-size: 58px;
-  font-weight: 900;
-  letter-spacing: 5px;
-  color: var(--crimson);
-  /* Gusti mali pomaci daju punu bočnu stranu slova; jedan veliki pomak dao bi
-     samo senku iza njega. Bez blura — zamućenje bi ovo pretvorilo u glow. */
-  text-shadow:
-    0 1px 0 var(--crimson-deep),
-    0 2px 0 var(--crimson-deep),
-    0 3px 0 var(--crimson-deep),
-    0 4px 0 var(--crimson-ink),
-    0 5px 0 var(--crimson-ink),
-    0 8px 14px rgba(107, 10, 29, 0.3);
-}
-
-/* Fasete sa strane naziva — pandan zarotiranim kvadratima u aplikaciji. */
-.brand::before,
-.brand::after {
-  content: '◆';
-  margin: 0 18px;
-  font-size: 18px;
-  vertical-align: middle;
-  color: var(--gold);
-  text-shadow: 0 2px 0 var(--crimson-ink);
-}
-
-header h1 {
-  margin: 22px 0 6px;
-  font-family: var(--logo-font);
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: var(--ink);
-}
-
-.meta {
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-/* ── Pergament kartica ───────────────────────────────────────────────── */
-
-main {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 44px 46px 52px;
-  background: var(--parchment);
-  border: 4px solid var(--wood);
-  border-radius: 24px;
-  box-shadow:
-    0 8px 0 var(--wood-dark),
-    0 14px 28px rgba(59, 36, 16, 0.22);
-}
-
-main > p:first-of-type {
-  font-size: 18px;
-  color: var(--ink-soft);
-}
-
-h2 {
-  margin: 46px 0 14px;
-  padding-bottom: 10px;
-  font-family: var(--logo-font);
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  color: var(--crimson-deep);
-  border-bottom: 3px solid var(--parchment-alt);
-}
-
-h3 {
-  margin: 30px 0 8px;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-h3 .meta {
+  font-family: var(--display);
+  font-size: clamp(34px, 6vw, 52px);
   font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  color: var(--parchment-000);
+  text-shadow:
+    0 1px 0 var(--wood-400),
+    0 2px 0 var(--wood-500),
+    0 3px 0 var(--wood-600),
+    0 4px 0 var(--wood-700),
+    0 5px 0 var(--wood-700),
+    0 9px 14px rgba(59, 36, 16, 0.28);
+  -webkit-text-stroke: 1px var(--wood-700);
+  paint-order: stroke fill;
 }
 
-p {
+.lead {
+  max-width: 560px;
+  margin: 14px auto 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-800);
+}
+
+.pills {
+  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.pill {
+  display: inline-block;
+  padding: 5px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #6B3E06;
+  background: var(--gold-300);
+  border: 2px solid var(--gold-500);
+  border-radius: 999px;
+}
+
+.pill-soft {
+  color: var(--ink-700);
+  background: rgba(255, 253, 246, 0.75);
+  border-color: var(--parchment-400);
+}
+
+/* Final evolutions on the support page: the thing players are working towards. */
+.lineup {
+  margin: 26px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.lineup figure {
+  margin: 0;
+  flex: 0 1 180px;
+}
+
+.lineup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 6px rgba(59, 36, 16, 0.25));
+}
+
+.lineup figure:nth-child(odd) img {
+  transform: translateY(6px);
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────── */
+
+.layout {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.layout-single {
+  max-width: 840px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Parchment panel on a hard wood shadow (`Panel depth="md"`). */
+.panel {
+  background: linear-gradient(180deg, var(--parchment-100) 0%, var(--parchment-200) 100%);
+  border: 4px solid var(--wood-300);
+  border-radius: var(--radius-xxl);
+  box-shadow:
+    0 7px 0 var(--wood-600),
+    0 16px 30px rgba(59, 36, 16, 0.18);
+}
+
+/* ── Table of contents ──────────────────────────────────────────────── */
+
+.toc {
+  position: sticky;
+  top: 20px;
+  padding: 18px 18px 14px;
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+}
+
+.toc-title {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 18px;
+  color: var(--ink-900);
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  margin: 0;
+}
+
+.toc a {
+  display: block;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink-700);
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.toc a:hover {
+  color: var(--ink-900);
+  background: var(--parchment-300);
+}
+
+/* ── Document ───────────────────────────────────────────────────────── */
+
+.doc {
+  padding: 40px 46px 46px;
+}
+
+.doc > p:first-child {
+  font-size: 18px;
+  color: var(--ink-700);
+}
+
+.doc h2 {
+  margin: 44px 0 14px;
+  padding-bottom: 10px;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  color: var(--ink-900);
+  border-bottom: 3px dashed var(--parchment-400);
+}
+
+.doc h2:first-child,
+.doc > p:first-child + h2 {
+  margin-top: 28px;
+}
+
+.doc h3 {
+  margin: 28px 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.doc h3 .meta {
+  font-weight: 500;
+  color: var(--ink-600);
+}
+
+.doc p {
   margin: 0 0 15px;
 }
 
-ul {
+.doc ul,
+.doc ol {
   margin: 0 0 18px;
-  padding-left: 22px;
+  padding-left: 24px;
 }
 
-li {
+.doc li {
   margin-bottom: 9px;
 }
 
-li::marker {
-  color: var(--crimson);
+.doc li::marker {
+  color: var(--leaf-500);
+  font-weight: 800;
 }
 
-strong {
-  color: var(--ink);
-}
-
-a {
-  color: var(--crimson-deep);
-  text-decoration-color: rgba(220, 20, 60, 0.4);
+.doc a {
+  color: var(--leaf-700);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-decoration-color: rgba(76, 168, 42, 0.45);
   text-underline-offset: 3px;
 }
 
-a:hover {
-  color: var(--crimson);
+.doc a:hover {
+  color: var(--leaf-500);
+  text-decoration-color: currentColor;
 }
 
-/* ── Istaknuti blok ──────────────────────────────────────────────────── */
+.meta {
+  font-size: 14px;
+  color: var(--ink-600);
+}
 
+/* Highlighted block: the gold "reward" frame from the app. */
 .callout {
   margin: 26px 0;
-  padding: 22px 26px;
-  background: var(--parchment-hi);
-  border: 3px solid var(--gold);
-  border-left: 9px solid var(--crimson);
-  border-radius: 16px;
-  box-shadow: 0 4px 0 rgba(185, 118, 58, 0.35);
+  padding: 20px 24px;
+  background: var(--parchment-000);
+  border: 3px solid var(--gold-400);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 5px 0 var(--gold-500);
 }
 
 .callout p:last-child {
   margin-bottom: 0;
 }
 
-/* ── Tabele ──────────────────────────────────────────────────────────── */
+.callout strong:first-child {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: 0.2px;
+}
 
-table {
+/* ── Tables ─────────────────────────────────────────────────────────── */
+
+.doc table {
   width: 100%;
   margin: 18px 0 24px;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 15.5px;
-  background: var(--parchment-hi);
-  border: 3px solid var(--wood);
-  border-radius: 12px;
+  background: var(--parchment-000);
+  border: 3px solid var(--wood-300);
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 4px 0 var(--wood-600);
 }
 
-th {
+.doc th {
   padding: 12px 15px;
   text-align: left;
-  font-family: var(--logo-font);
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--parchment-hi);
-  background: var(--crimson-deep);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--parchment-000);
+  background: linear-gradient(180deg, var(--wood-400) 0%, var(--wood-500) 100%);
 }
 
-td {
+.doc td {
   padding: 12px 15px;
   vertical-align: top;
-  border-top: 2px solid var(--parchment-alt);
+  border-top: 2px solid var(--parchment-200);
 }
 
-tbody tr:nth-child(even) td {
-  background: rgba(253, 239, 207, 0.5);
+.doc tbody tr:nth-child(even) td {
+  background: rgba(253, 239, 207, 0.55);
 }
 
-/* ── Livada sa stvorenjima ───────────────────────────────────────────── */
+/* ── Meadow and footer ──────────────────────────────────────────────── */
 
 .meadow {
   max-width: 900px;
   margin: 0 auto;
-  padding-top: 46px;
+  padding: 56px var(--gutter) 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 22px;
+  gap: 18px;
   pointer-events: none;
   user-select: none;
 }
 
 .meadow img {
-  width: 108px;
+  width: 112px;
   height: auto;
   filter: drop-shadow(0 7px 5px rgba(59, 36, 16, 0.28));
 }
 
-/* Blago različita visina i nagib — red identično poravnatih likova izgleda
-   kao katalog, a ne kao scena. */
+/* Uneven heights and tilt: a perfectly aligned row reads as a catalogue, not a scene. */
 .meadow img:nth-child(odd) {
   transform: translateY(6px) rotate(-3deg);
 }
@@ -265,123 +508,173 @@ tbody tr:nth-child(even) td {
 }
 
 .ground {
-  height: 92px;
+  height: 84px;
   margin-top: -14px;
-  background: linear-gradient(180deg, var(--grass) 0%, var(--grass-dark) 100%);
-  border-top: 5px solid var(--grass-edge);
+  background: linear-gradient(180deg, var(--grass-200) 0%, var(--grass-500) 100%);
+  border-top: 6px solid var(--grass-700);
 }
 
-/* ── Podnožje ────────────────────────────────────────────────────────── */
-
 footer {
-  padding: 26px 20px 34px;
+  padding: 22px var(--gutter) 34px;
   text-align: center;
-  font-size: 15px;
-  background: var(--grass-dark);
+  color: var(--parchment-100);
+  background: var(--grass-800);
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
 }
 
 footer a {
-  margin: 0 14px;
-  color: var(--parchment-hi);
   font-weight: 700;
+  color: var(--parchment-000);
   text-decoration: none;
   border-bottom: 2px solid rgba(255, 253, 246, 0.45);
 }
 
 footer a:hover {
-  color: var(--gold);
-  border-bottom-color: var(--gold);
+  color: var(--gold-400);
+  border-bottom-color: var(--gold-400);
 }
 
-/* Livada i podnožje idu od ivice do ivice; telo zadržava gutter. */
-.meadow,
-.ground,
-footer {
-  margin-left: -20px;
-  margin-right: -20px;
+footer p {
+  margin: 14px 0 0;
+  font-size: 14px;
+  opacity: 0.85;
 }
 
-/* ── Telefon ─────────────────────────────────────────────────────────── */
+/* ── Tablet ─────────────────────────────────────────────────────────── */
 
-@media (max-width: 700px) {
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The TOC becomes a collapsed-looking block above the document, not a sidebar. */
+  .toc {
+    position: static;
+    max-height: none;
+  }
+  .toc ol {
+    columns: 2;
+    column-gap: 12px;
+  }
+}
+
+/* ── Phone ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 14px;
+  }
   body {
     font-size: 16px;
+  }
+  .topbar {
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 16px;
+  }
+  .topbar nav {
+    justify-content: center;
+  }
+  .topbar nav a {
     padding: 0 14px;
+    font-size: 15px;
   }
-  header {
-    padding: 38px 0 28px;
+  .hero {
+    padding: 10px var(--gutter) 26px;
   }
-  .brand {
-    font-size: 40px;
-    letter-spacing: 3px;
+  .lead {
+    font-size: 16px;
   }
-  .brand::before,
-  .brand::after {
-    margin: 0 10px;
-    font-size: 14px;
+  .lineup figure:nth-child(1),
+  .lineup figure:nth-child(5) {
+    display: none;
   }
-  header h1 {
-    font-size: 24px;
+  .toc ol {
+    columns: 1;
   }
-  main {
-    padding: 28px 22px 34px;
-    border-radius: 18px;
+  .doc {
+    padding: 26px 20px 30px;
+    border-radius: var(--radius-xl);
   }
-  h2 {
+  .panel {
+    border-width: 3px;
+    border-radius: var(--radius-xl);
+  }
+  .doc h2 {
+    font-size: 22px;
     margin-top: 34px;
-    font-size: 20px;
   }
-  table {
+  /* Wide tables scroll inside the card instead of breaking the layout. */
+  .doc table {
+    display: block;
+    overflow-x: auto;
     font-size: 14px;
   }
-  th,
-  td {
+  .doc th,
+  .doc td {
     padding: 10px 11px;
+    min-width: 110px;
   }
   .meadow {
-    gap: 8px;
+    gap: 6px;
   }
   .meadow img {
-    width: 66px;
+    width: 64px;
   }
-  .ground {
-    height: 60px;
-  }
-  .meadow,
-  .ground,
-  footer {
-    margin-left: -14px;
-    margin-right: -14px;
-  }
-}
-
-/* Tri lika je dovoljno na uskom ekranu — pet se stisnu u kašu. */
-@media (max-width: 460px) {
   .meadow img:nth-child(1),
   .meadow img:nth-child(5) {
     display: none;
   }
+  .ground {
+    height: 56px;
+  }
 }
 
-/* ── Štampa ──────────────────────────────────────────────────────────── */
+/* ── Motion and print ───────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .topbar nav a {
+    transition: none;
+  }
+}
 
 @media print {
   body {
-    padding: 0;
     background: #fff;
+    font-size: 12pt;
   }
-  main {
-    padding: 0;
-    background: #fff;
-    border: none;
-    box-shadow: none;
-  }
-  .brand {
-    text-shadow: none;
-  }
+  .skip,
+  .topbar nav,
+  .toc,
+  .lineup,
   .meadow,
   .ground,
   footer {
     display: none;
+  }
+  .layout {
+    display: block;
+  }
+  .panel {
+    border: none;
+    box-shadow: none;
+    background: #fff;
+  }
+  .doc {
+    padding: 0;
+  }
+  .logo,
+  .carved {
+    color: var(--ink-900);
+    text-shadow: none;
+    -webkit-text-stroke: 0;
   }
 }
